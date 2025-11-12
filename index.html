@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maicon Guibson — Portfólio</title>
+  <meta name="description" content="Portfólio de Maicon Guibson: projetos em Python, Data Analytics e Web." />
+  <meta property="og:title" content="Maicon Guibson — Portfólio" />
+  <meta property="og:description" content="Projetos: EJM Santos, Análise de Vendas (PyQt5), Gerenciador de Projetos (CustomTkinter)." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='black'/%3E%3Ctext x='50' y='60' font-size='56' text-anchor='middle' fill='white' font-family='Inter,system-ui,sans-serif'%3EM%3C/text%3E%3C/svg%3E"/>
+  <style>
+    /* ===============
+       Design tokens
+       =============== */
+    :root{
+      --bg: #0b0b0d;
+      --surface: #141417;
+      --text: #e7e7ee;
+      --muted: #a1a1b3;
+      --brand: #7c5cff; /* roxo suave */
+      --brand-2: #00d1b2; /* verde água */
+      --border: #2a2a33;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --gap: clamp(16px, 2.5vw, 28px);
+      --w-container: min(1100px, 92vw);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #fbfbfd;
+        --surface: #ffffff;
+        --text: #0e1222;
+        --muted: #52546a;
+        --brand: #6846ff;
+        --brand-2: #00b89c;
+        --border: #e9e9f2;
+        --shadow: 0 8px 24px rgba(20,20,40,.08);
+      }
+    }
+
+    /* Reset leve */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font: 16px/1.6 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; 
+      color:var(--text); background: radial-gradient(1000px 600px at 80% -10%, rgba(124,92,255,.15), transparent 60%), var(--bg);
+      letter-spacing:.2px;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{width:var(--w-container); margin-inline:auto}
+    .row{display:grid; gap:var(--gap)}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:20; backdrop-filter: saturate(160%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom:1px solid var(--border);
+    }
+    .navbar{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 20%, transparent)}
+    nav ul{display:flex; gap:14px; list-style:none; padding:0; margin:0}
+    nav a{padding:8px 12px; border-radius:10px; border:1px solid transparent}
+    nav a:hover{border-color:var(--border); background:color-mix(in oklab, var(--surface) 60%, transparent)}
+    .btn-theme{border:1px solid var(--border); background:var(--surface); padding:8px 12px; border-radius:10px; cursor:pointer}
+
+    /* Hero */
+    .hero{padding: clamp(40px, 6vw, 80px) 0 20px}
+    .hero-grid{display:grid; grid-template-columns: 1.1fr .9fr; align-items:center; gap:var(--gap)}
+    .hero h1{font-size: clamp(28px, 3.2vw, 42px); line-height:1.15; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 20px}
+    .stack{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:14px; background:color-mix(in oklab, var(--surface) 80%, transparent)}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+    .btn{display:inline-flex; align-items:center; gap:10px; border:1px solid var(--border); padding:10px 14px; border-radius:12px; background:linear-gradient(180deg, color-mix(in oklab, var(--brand) 16%, var(--surface)), var(--surface)); box-shadow:var(--shadow)}
+    .btn.secondary{background:var(--surface)}
+    .btn svg{width:18px; height:18px}
+    .preview{
+      border:1px solid var(--border); border-radius:var(--radius); background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 80%, transparent), transparent), var(--surface);
+      padding:16px; box-shadow:var(--shadow)
+    }
+
+    /* Seções genéricas */
+    section{padding: 24px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+    .section-title h2{font-size: clamp(20px, 2.2vw, 28px); margin:0}
+    .section-sub{color:var(--muted); font-size:14px}
+
+    /* Grid de projetos */
+    .grid{display:grid; gap:var(--gap)}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .card{
+      border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--surface); box-shadow:var(--shadow);
+      display:flex; flex-direction:column
+    }
+    .card .thumb{aspect-ratio: 16/9; background:linear-gradient(135deg, color-mix(in oklab, var(--brand) 35%, transparent), color-mix(in oklab, var(--brand-2) 25%, transparent))}
+    .card .body{padding:16px}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0 0 12px; color:var(--muted)}
+    .meta{display:flex; gap:8px; flex-wrap:wrap}
+    .meta .tag{font-size:12px; border:1px dashed var(--border); padding:4px 8px; border-radius:999px; color:var(--muted)}
+    .card .actions{display:flex; gap:10px; padding:12px 16px 16px; margin-top:auto}
+    .card .thumb img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .card:hover .thumb img {
+      transform: scale(1.05);
+    }
+
+    /* Linha de tempo */
+    .timeline{position:relative}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:var(--border)}
+    .event{position:relative; margin-left:34px; padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow)}
+    .event::before{content:""; position:absolute; left:-24px; top:16px; width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 20%, transparent)}
+    .event h4{margin:0 0 4px}
+    .event .when{font-size:12px; color:var(--muted)}
+
+    /* Rodapé */
+    footer{padding:30px 0 50px; color:var(--muted)}
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      nav ul{display:none}
+      .grid.cols-3{grid-template-columns:1fr}
+      .btn{width:100%; justify-content:center}
+    }
+
+    /* Acessibilidade focos */
+    :focus-visible{outline: 3px solid color-mix(in oklab, var(--brand) 60%, white); outline-offset: 2px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="#top" aria-label="Ir para o topo">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Maicon Guibson</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="btn-theme" id="themeToggle" aria-label="Alternar tema">🌗</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Desenvolvedor Python & Data • Portfólio</h1>
+          <p>Eu construo apps de dados e UIs modernas com Python (Flask, PyQt5, CustomTkinter), SQL e um toque de design. Aqui estão alguns projetos que representam meu trabalho recente.</p>
+          <div class="stack" aria-label="Principais tecnologias">
+            <span class="chip">Python</span>
+            <span class="chip">Flask</span>
+            <span class="chip">PyQt5</span>
+            <span class="chip">CustomTkinter</span>
+            <span class="chip">Pandas</span>
+            <span class="chip">SQLite / SQL Server</span>
+            <span class="chip">Git & GitHub</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#projetos">
+              <!-- ícone seta -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Ver projetos
+            </a>
+            <a class="btn secondary" href="#contato">
+              <!-- ícone email -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              Falar comigo
+            </a>
+          </div>
+        </div>
+        <div class="preview" aria-label="Prévia de projeto">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Tela com código em editor" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="section-title">
+        <h2>Projetos em destaque</h2>
+        <span class="section-sub">Códigos e apps que eu realmente uso</span>
+      </div>
+      <div class="grid cols-3">
+        <!-- Projeto 1: EJM Santos -->
+        <article class="card">
+          <div class="thumb" aria-label="E-commerce de mel EJM Santos">
+            <img src="imagens/site_mel.PNG" alt="">
+          </div>
+          <div class="body">
+            <h3>EJM Santos — E‑commerce Flask</h3>
+            <p>Loja com login, carrinho, admin e checkout Mercado Pago (Checkout Pro), painéis e métricas.</p>
+            <div class="meta">
+              <span class="tag">Flask</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Mercado Pago</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/1246464/EJM-Santos-site" target="_blank" rel="noreferrer">Código</a>
+            <a class="btn secondary" href="#" aria-disabled="true">Demo</a>
+          </div>
+        </article>
+
+        <!-- Projeto 2: Análise de Vendas -->
+        <article class="card">
+          <div class="thumb" role="img" aria-label="Dashboard de vendas em PyQt5">
+            <img src="imagens/Capturar.PNG" alt="">
+          </div>
+          <div class="body">
+            <h3>App de Análise de Vendas — PyQt5</h3>
+            <p>Leitura de CSV, filtros, gráficos com Matplotlib, exportação para Excel e PDF.</p>
+            <div class="meta">
+              <span class="tag">PyQt5</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Matplotlib</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/1246464" target="_blank" rel="noreferrer">Repositório</a>
+            <a class="btn secondary" href="#" aria-disabled="true">Capturas</a>
+          </div>
+        </article>
+
+        <!-- Projeto 3: Gerenciador de Projetos -->
+        <article class="card">
+          <div class="thumb" role="img" aria-label="Dashboard CustomTkinter">
+            <img src="imagens/GerenciadorDeProjeto.PNG" alt="">
+          </div>
+          <div class="body">
+            <h3>Gerenciador de Projetos — CustomTkinter</h3>
+            <p>Dashboard com etapas, pessoas, prioridades, progresso e relatórios em PDF.</p>
+            <div class="meta">
+              <span class="tag">Python</span>
+              <span class="tag">CustomTkinter</span>
+              <span class="tag">JSON</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/1246464" target="_blank" rel="noreferrer">Código</a>
+            <a class="btn secondary" href="#" aria-disabled="true">GIF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="section-title">
+        <h2>Sobre mim</h2>
+        <span class="section-sub">Quem eu sou e como posso ajudar</span>
+      </div>
+      <div class="row" style="grid-template-columns: .9fr 1.1fr">
+        <div class="card" style="padding:16px">
+          <h3 style="margin:0 0 8px">Olá! Eu sou o Maicon 👋</h3>
+          <p style="margin:0 0 8px; color:var(--muted)">Sou desenvolvedor focado em <strong>Python</strong> e <strong>Data</strong>. Curto transformar ideias em apps funcionais, com interfaces caprichadas e código limpo. Tenho experiência com <em>Flask</em>, <em>PyQt5</em>, <em>CustomTkinter</em>, bancos <em>SQLite/SQL Server</em> e automações com <em>Pandas</em>.</p>
+          <p style="margin:0">No momento, busco oportunidades como <strong>Analista de Dados</strong> ou <strong>Dev Python</strong>, além de freelas para evoluir projetos reais.</p>
+        </div>
+        <div class="card" style="padding:16px">
+          <h3 style="margin:0 0 8px">Habilidades práticas</h3>
+          <ul style="margin:0; padding-left:18px">
+            <li>APIs REST com Flask e autenticação JWT</li>
+            <li>Dashboards desktop (PyQt5 / CustomTkinter)</li>
+            <li>Modelagem de dados e consultas SQL</li>
+            <li>ETL e análise em Pandas; gráficos Matplotlib</li>
+            <li>Versionamento com Git/GitHub e deploy Render</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAJETÓRIA / TIMELINE -->
+    <section id="trajetoria">
+      <div class="section-title">
+        <h2>Trajetória</h2>
+        <span class="section-sub">Experiências, estudos e marcos</span>
+      </div>
+      <div class="timeline row" style="gap:14px">
+        <article class="event">
+          <h4>EJM Santos — E‑commerce completo</h4>
+          <div class="when">2025 • Flask, Mercado Pago</div>
+          <p>Login, carrinho, admin, relatórios e integração de pagamentos.</p>
+        </article>
+        <article class="event">
+          <h4>App PyQt5 — Análise de Vendas</h4>
+          <div class="when">2025 • Python, Data</div>
+          <p>ETL de CSV, gráficos, exportações e UX desktop refinada.</p>
+        </article>
+        <article class="event">
+          <h4>Gerenciador de Projetos — CustomTkinter</h4>
+          <div class="when">2024–2025 • Python, UI</div>
+          <p>Gestão de etapas, pessoas, prioridades e exportação PDF.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="section-title">
+        <h2>Contato</h2>
+        <span class="section-sub">Vamos conversar sobre um projeto ou oportunidade</span>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr .9fr">
+        <form class="card" style="padding:16px" onsubmit="event.preventDefault(); alert('Obrigado pelo contato!'); this.reset();">
+          <label>Seu nome<br>
+            <input required name="nome" placeholder="Seu nome" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)" />
+          </label>
+          <br>
+          <label>Email<br>
+            <input required type="email" name="email" placeholder="voce@email.com" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)" />
+          </label>
+          <br>
+          <label>Mensagem<br>
+            <textarea required name="mensagem" rows="5" placeholder="Conte rapidamente sobre sua necessidade" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)"></textarea>
+          </label>
+          <br>
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+        <div class="card" style="padding:16px">
+          <h3 style="margin-top:0">Links</h3>
+          <p><a class="btn secondary" href="https://github.com/1246464" target="_blank" rel="noreferrer">GitHub</a></p>
+          <p><a class="btn secondary" href="mailto:maiconghibison@gmail.com">maiconghibison@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Maicon Guibson — Feito com HTML/CSS leve.
+    </div>
+  </footer>
+
+  <script>
+    // Ano do rodapé
+    document.getElementById('y').textContent = new Date().getFullYear()
+
+    // Alternador de tema claro/escuro com persistência
+    const btn = document.getElementById('themeToggle')
+    const key = 'pref-theme'
+    const stored = localStorage.getItem(key)
+    if(stored === 'light'){ document.documentElement.style.colorScheme = 'light' }
+    if(stored === 'dark'){ document.documentElement.style.colorScheme = 'dark' }
+    btn.addEventListener('click', () => {
+      const current = getComputedStyle(document.documentElement).colorScheme
+      const next = current === 'dark' ? 'light' : 'dark'
+      document.documentElement.style.colorScheme = next
+      localStorage.setItem(key, next)
+    })
+  </script>
+</body>
+</html>
