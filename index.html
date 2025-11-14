@@ -28,18 +28,17 @@
       --gap: clamp(16px, 2.5vw, 28px);
       --w-container: min(1100px, 92vw);
     }
-    @media (prefers-color-scheme: light){
-      :root{
-        --bg: #fbfbfd;
-        --surface: #ffffff;
-        --text: #0e1222;
-        --muted: #52546a;
-        --brand: #6846ff;
-        --brand-2: #00b89c;
-        --border: #e9e9f2;
-        --shadow: 0 8px 24px rgba(20,20,40,.08);
-      }
+    html.light {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --text: #0e1222;
+    --muted: #52546a;
+    --brand: #6846ff;
+    --brand-2: #00b89c;
+    --border: #e9e9f2;
+    --shadow: 0 8px 24px rgba(20,20,40,.08);
     }
+
 
     /* Reset leve */
     *,*::before,*::after{box-sizing:border-box}
@@ -139,6 +138,77 @@
 
     /* Acessibilidade focos */
     :focus-visible{outline: 3px solid color-mix(in oklab, var(--brand) 60%, white); outline-offset: 2px}
+
+      /* ==========================
+    AJUSTES AVANÇADOS MOBILE
+    ========================== */
+    @media (max-width: 760px){
+
+      /* Espaço geral */
+      section {
+        padding: 40px 0;
+      }
+
+      /* HERO */
+      .hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px;
+      }
+      .hero p {
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .preview {
+        padding: 10px;
+      }
+
+      /* Qualquer linha com 2 colunas vira 1 */
+      .row {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Cards com mais respiro */
+      .card {
+        padding: 18px !important;
+      }
+
+      /* Títulos mais respirados */
+      .section-title h2 {
+        font-size: 24px;
+      }
+      .section-sub {
+        font-size: 14px;
+      }
+
+      /* Projetos — cards em 1 coluna */
+      .grid.cols-3 {
+        grid-template-columns: 1fr !important;
+      }
+
+      .card .thumb img {
+        height: 200px;
+      }
+
+      /* Sobre mim — melhor leitura */
+      #sobre p {
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      /* Formulário */
+      form.card input,
+      form.card textarea {
+        font-size: 15px;
+        padding: 12px;
+      }
+
+      /* Botões full width */
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -390,21 +460,21 @@
   </footer>
 
   <script>
-    // Ano do rodapé
-    document.getElementById('y').textContent = new Date().getFullYear()
+    const btn = document.getElementById('themeToggle');
+    const key = 'pref-theme';
 
-    // Alternador de tema claro/escuro com persistência
-    const btn = document.getElementById('themeToggle')
-    const key = 'pref-theme'
-    const stored = localStorage.getItem(key)
-    if(stored === 'light'){ document.documentElement.style.colorScheme = 'light' }
-    if(stored === 'dark'){ document.documentElement.style.colorScheme = 'dark' }
+    // carregar preferência salva
+    const saved = localStorage.getItem(key);
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+    }
+
     btn.addEventListener('click', () => {
-      const current = getComputedStyle(document.documentElement).colorScheme
-      const next = current === 'dark' ? 'light' : 'dark'
-      document.documentElement.style.colorScheme = next
-      localStorage.setItem(key, next)
-    })
+      document.documentElement.classList.toggle('light');
+      const isLight = document.documentElement.classList.contains('light');
+      localStorage.setItem(key, isLight ? 'light' : 'dark');
+    });
   </script>
+
 </body>
 </html>
